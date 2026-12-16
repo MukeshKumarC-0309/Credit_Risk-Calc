@@ -1,0 +1,7 @@
+# Let Git convert line endings so Windows (CRLF) and other machines do not
+# produce noisy diffs.
+* text=auto
+*.ps1 text eol=crlf
+*.py text eol=lf
+*.md text eol=lf
+*.png binary

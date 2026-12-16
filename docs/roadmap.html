@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body>
+<title>Past Due Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column, a 16-day strip on top drives a detail panel; gate and cut-order tools below. */
+:root{
+  --bg:#F2F4F6; --surface:#FFFFFF; --ink:#16212B; --muted:#56646F; --line:#D5DCE2;
+  --accent:#0B6E6E; --gate:#B3361F;
+  --p-setup:#5F6D7A; --p-core:#0B6E6E; --p-ext:#2F5FBF; --p-up:#7A3E8E; --p-write:#8A6A12; --p-buffer:#8895A1;
+  --font-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --font-body:"Inter","Segoe UI",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F161C; --surface:#18222B; --ink:#E8EDF1; --muted:#9BAAB6; --line:#2A3743;
+    --accent:#4FC3C3; --gate:#FF8A70;
+    --p-setup:#93A1AE; --p-core:#4FC3C3; --p-ext:#7FA3F0; --p-up:#C593D6; --p-write:#D9B550; --p-buffer:#6F7C88;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F161C; --surface:#18222B; --ink:#E8EDF1; --muted:#9BAAB6; --line:#2A3743;
+  --accent:#4FC3C3; --gate:#FF8A70;
+  --p-setup:#93A1AE; --p-core:#4FC3C3; --p-ext:#7FA3F0; --p-up:#C593D6; --p-write:#D9B550; --p-buffer:#6F7C88;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.55;
+  padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:clamp(30px,5vw,44px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:20px;font-weight:700}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+.mono{font-family:var(--font-mono)}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* header */
+.head{display:flex;flex-direction:column;gap:10px}
+.head p.lede{max-width:62ch;color:var(--muted)}
+.status{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:1px solid var(--line);background:var(--surface);
+  border-radius:999px;padding:4px 12px;font-size:13px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--p-write);display:block}
+
+/* pipeline */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.flow div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;position:relative;min-width:0}
+.flow b{display:block;font-family:var(--font-display);font-size:15px}
+.flow span{font-size:13px;color:var(--muted)}
+.flow div:not(:last-child)::after{content:"\2192";position:absolute;right:-10px;top:50%;transform:translateY(-50%);
+  background:var(--bg);color:var(--muted);font-size:13px;line-height:1;z-index:1;padding:2px 0}
+@media (max-width:640px){.flow{grid-template-columns:1fr 1fr}.flow div:not(:last-child)::after{display:none}}
+
+/* timeline strip */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.strip-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.strip{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}
+@media (max-width:640px){.strip{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.day{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 2px 10px;text-align:center;
+  display:flex;flex-direction:column;gap:0;align-items:center;min-width:0;opacity:.55;transition:opacity .15s,border-color .15s}
+.day .n{font-family:var(--font-mono);font-weight:500;font-size:15px;line-height:1.2}
+.day .w{font-size:10px;color:var(--muted);line-height:1.2;white-space:nowrap}
+.day .bars{position:absolute;left:0;right:0;bottom:0;height:5px;border-radius:0 0 5px 5px;overflow:hidden;display:flex;flex-direction:column}
+.day .bars s{flex:1;display:block}
+.day.in{opacity:1;background:color-mix(in srgb,var(--pc) 12%,var(--surface))}
+.day.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.day .gate-tag{position:absolute;top:-8px;right:-3px;background:var(--gate);color:var(--surface);font-size:9px;font-family:var(--font-mono);
+  padding:0 4px;border-radius:3px;line-height:14px;letter-spacing:.04em}
+.day.is-gate{border-right:2px dashed var(--gate)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tab{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.tab i{width:10px;height:10px;border-radius:3px;background:var(--pc);display:block;flex:none}
+.tab small{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.tab[aria-pressed="true"]{background:color-mix(in srgb,var(--pc) 14%,var(--surface));border-color:var(--pc);font-weight:600}
+
+/* phase panel */
+.panel{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
+@media (max-width:760px){.panel{grid-template-columns:minmax(0,1fr)}}
+.panel .main,.panel .side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ph-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ph-title .chip{font-family:var(--font-mono);font-size:12px;border:1px solid var(--pc);color:var(--ink);background:color-mix(in srgb,var(--pc) 14%,var(--surface));border-radius:4px;padding:1px 8px}
+.plain{border-left:3px solid var(--pc);padding:2px 0 2px 12px;color:var(--ink)}
+.plain b{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;font-weight:500}
+ul.clean{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.clean li{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:6px;border:1px solid transparent}
+ul.clean li .d{font-family:var(--font-mono);font-size:12px;color:var(--muted);min-width:44px;padding-top:2px;flex:none}
+ul.clean li.hl{background:color-mix(in srgb,var(--pc) 12%,var(--surface));border-color:var(--pc)}
+.label{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.who{display:inline-block;font-family:var(--font-mono);font-size:11px;border-radius:4px;padding:0 6px;line-height:18px;flex:none;border:1px solid var(--line);color:var(--muted)}
+.who.lead{border-color:var(--p-core);color:var(--ink)}
+.who.partner{border-color:var(--p-up);color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:var(--bg);border:0;padding:5px 12px;font-size:13px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.out{font-family:var(--font-mono);font-size:12.5px;word-break:break-word}
+
+/* gate and cut order */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.gate-q{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.gate-q button{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:14px}
+.gate-q button[aria-pressed="true"]{border-color:var(--gate);background:color-mix(in srgb,var(--gate) 12%,var(--surface));font-weight:600}
+.verdict{border:1px dashed var(--gate);border-radius:8px;padding:12px 14px;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--gate);margin:8px 0}
+.cuts li{justify-content:space-between;align-items:center}
+.cuts li .tag{font-family:var(--font-mono);font-size:11px;border-radius:4px;padding:0 6px;line-height:18px;border:1px solid var(--line);color:var(--muted);flex:none}
+.cuts li.cut{text-decoration:line-through;color:var(--muted)}
+.cuts li.cut .tag{border-color:var(--gate);color:var(--gate)}
+.cuts li.core{border-color:var(--line)}
+
+/* checklist */
+.bar{height:8px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0 14px}
+.bar div{height:100%;background:var(--accent);width:0;transition:width .2s}
+.check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
+@media (max-width:760px){.check{grid-template-columns:minmax(0,1fr)}}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:6px;cursor:pointer}
+.check label:hover{background:var(--bg)}
+.check input{margin-top:4px;accent-color:var(--accent)}
+.check .dot{width:8px;height:8px;border-radius:2px;background:var(--pc);flex:none;margin-top:8px}
+.check label.done span.t{text-decoration:line-through;color:var(--muted)}
+.foot{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.foot ul{margin:0;padding-left:18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <div class="eyebrow">Club project · 2 people · 15 days · 1 dataset</div>
+    <h1>Past Due</h1>
+    <p class="lede">Predict which credit card customers will miss next month's payment, then check how reliable the scores are, what a lender would do with them, and who the model gets wrong.</p>
+    <div class="status"><i></i><span>Status: planning. No results exist yet, so none are claimed here.</span></div>
+  </header>
+
+  <section class="flow" aria-label="How the pieces fit">
+    <div><b>Data</b><span>30,000 UCI customers, about 22% defaulted</span></div>
+    <div><b>Models</b><span>Baseline, Logistic Regression, XGBoost</span></div>
+    <div><b>Risk score</b><span>"30% chance of default" per customer, judged on AUC</span></div>
+    <div><b>Checks</b><span>Calibration, approval trade-off, group errors</span></div>
+  </section>
+
+  <section class="card" aria-labelledby="tl">
+    <div class="strip-head">
+      <h2 id="tl">Day 0 to day 15</h2>
+      <span class="muted" style="font-size:13px">Pick a day or a phase. Dates assume Day 0 is Tue 8 Dec 2026; shift if you start later.</span>
+    </div>
+    <div class="strip" id="strip"></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Phases"></div>
+  </section>
+
+  <section class="card panel" id="panel" aria-live="polite"></section>
+
+  <section class="card" aria-labelledby="gt">
+    <h2 id="gt">Day 6 gate, and what to cut if you fall behind</h2>
+    <div class="two" style="margin-top:12px">
+      <div>
+        <p class="muted">At the end of day 6 the core (baseline plus two models, compared on AUC) has to exist. Is it done?</p>
+        <div class="gate-q" id="gateQ" role="group" aria-label="Is the core done">
+          <button type="button" data-v="yes" aria-pressed="true">Core is done</button>
+          <button type="button" data-v="no" aria-pressed="false">Core is not done</button>
+        </div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+      <div>
+        <div class="label">Rule of thumb: one cut per day behind</div>
+        <label for="behind" style="font-size:14px">Days behind schedule: <b class="mono" id="behindN">0</b></label>
+        <input type="range" id="behind" min="0" max="5" step="1" value="0">
+        <ul class="clean cuts" id="cuts"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="ck">
+    <div class="strip-head">
+      <h2 id="ck">Deliverables</h2>
+      <span class="mono" style="font-size:13px" id="ckCount">0 of 0</span>
+    </div>
+    <p class="muted" style="font-size:13px">Ticks are saved in this browser only, so each of you keeps your own.</p>
+    <div class="bar" aria-hidden="true"><div id="ckBar"></div></div>
+    <div class="check" id="check"></div>
+  </section>
+
+  <footer class="foot">
+    <div><b>Out of scope for the club version</b></div>
+    <ul>
+      <li>A second dataset or a time-based test: the UCI data has no dates.</li>
+      <li>CatBoost and full stacking. Possible v2 if this becomes a resume project, with out-of-fold predictions so nothing leaks.</li>
+      <li>Any claim that results transfer to real banks or to India. The data is Taiwanese card data from 2005.</li>
+    </ul>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var PHASES=[
+    {id:"setup",name:"Setup",color:"--p-setup",days:[0,0],
+     goal:"Get the data on your machine and confirm it is the table we expect.",
+     plain:"Before building anything, check you have the right 30,000 rows. A model built on a broken download is wasted work.",
+     work:[{d:0,t:"Run scripts\\setup_windows.ps1 (creates .venv, installs requirements)"},
+           {d:0,t:"Read the download summary it prints: 30,000 rows, 6,636 defaults"},
+           {d:0,t:"Back up the data file outside the repo"},
+           {d:0,t:"Decide: XGBoost, or the scikit-learn fallback if it will not install"}],
+     out:["data/raw/uci_default_credit.csv"],
+     who:[{o:"lead",t:"Environment, download script, install check"},{o:"both",t:"Keep a second copy of the data file"}],
+     done:"The script reports 30,000 rows and about 6,636 defaults (roughly 22%)."},
+    {id:"core",name:"Core models",color:"--p-core",days:[1,6],
+     goal:"Build the baseline and two models, and learn the workflow end to end.",
+     plain:"A model that says \"nobody defaults\" is right about 78% of the time and still useless. That is why we judge on AUC: how often the model ranks a real defaulter above a non-defaulter.",
+     work:[{d:1,t:"Load the data, look at class balance, distributions and value codes; set the baseline"},
+           {d:2,t:"Logistic Regression inside a Pipeline"},
+           {d:3,t:"Move loader and evaluation into shared code in src/"},
+           {d:4,t:"XGBoost (or HistGradientBoosting) with early stopping"},
+           {d:5,t:"Comparison table and one chart"},
+           {d:6,t:"Core README section, then the gate"}],
+     out:["reports/core_results.csv","src/data.py, src/evaluate.py","one comparison chart"],
+     who:[{o:"lead",t:"Loader, evaluation function, all three models"},
+          {o:"partner",t:"P1 plain-English data dictionary for the UCI columns"},
+          {o:"partner",t:"P2 rewrite the glossary in her own words"},
+          {o:"partner",t:"P3 exploratory charts, once the loader exists (day 3)"}],
+     done:"A three-row table (baseline, Logistic Regression, XGBoost), one chart, a README section."},
+    {id:"ext",name:"Extension E",color:"--p-ext",days:[7,7],
+     goal:"Add LightGBM and a small grid search, as a senior suggested.",
+     plain:"Grid search tries several settings of a model and keeps the best. It must be scored on cross-validation inside the training data, never on the test set. A small or zero gain is still a result worth reporting.",
+     work:[{d:7,t:"Add LightGBM with defaults and early stopping"},
+           {d:7,t:"GridSearchCV on XGBoost and LightGBM, scored on AUC"},
+           {d:7,t:"Untuned and tuned versions as separate rows"},
+           {d:7,t:"Optional: weighted average of model probabilities, weights chosen on the validation slice"}],
+     out:["reports/extension_results.csv"],
+     who:[{o:"lead",t:"All of it. First thing cut if time runs short"}],
+     done:"Extra rows in the comparison table. If you add LightGBM, update the abstract to mention it."},
+    {id:"up",name:"Upgrades A to D",color:"--p-up",days:[8,11],
+     goal:"The part that separates this from a plain default classifier.",
+     plain:"Four questions a lender would ask: can I trust the percentages, what happens if I approve fewer people, does the model err unevenly across groups, and why did it score someone high?",
+     work:[{d:8,t:"A. Calibration: when the model says 30%, do about 30% default?"},
+           {d:9,t:"B. Approval table: approve the safest 50 to 100%, what default rate remains?"},
+           {d:10,t:"C. Group errors by sex, education, marital status and age band, with group sizes"},
+           {d:11,t:"D. Coefficient and feature-importance notes, and failure analysis"}],
+     out:["reports/calibration.csv + chart","reports/approval_table.csv","reports/group_errors.csv","short explanation notes"],
+     who:[{o:"lead",t:"Calibration, approval table, group-error check"},
+          {o:"partner",t:"P4 look at about 30 customers the model got confidently wrong and group them into patterns"}],
+     done:"Each upgrade has a table or chart from code. Group sizes shown; small groups flagged. Described as an audit, not proof of fairness."},
+    {id:"write",name:"Write-up",color:"--p-write",days:[11,12],
+     goal:"Make the repo something a stranger can run and understand.",
+     plain:"Every number in the README must come from a file in reports/. If a result is not there, it does not go in the README.",
+     work:[{d:11,t:"Start the README: what was done, results from reports/, limits"},
+           {d:12,t:"Polish, then rerun everything from a fresh clone"}],
+     out:["README.md","a clean-clone rerun that works"],
+     who:[{o:"lead",t:"Clean-clone rerun and repo hygiene"},
+          {o:"partner",t:"P5 draft the \"what we did\" sections in plain language"},
+          {o:"partner",t:"P6 club slides, once results exist"}],
+     done:"A clone, install and run reproduces the tables. The limits section is honest."},
+    {id:"buffer",name:"Buffer",color:"--p-buffer",days:[13,15],
+     goal:"Nothing planned. This is for travel, slack and fixes.",
+     plain:"If you spend this time catching up, you will be doing it while travelling. Use the cut order below first.",
+     work:[{d:13,t:"Nothing planned"},{d:14,t:"Nothing planned"},{d:15,t:"Nothing planned"}],
+     out:[],who:[],done:"Nothing. Use as slack, not as extra scope."}
+  ];
+
+  var CHECKS=[
+    {id:"c1",p:"setup",t:"Dataset downloaded and verified"},
+    {id:"c2",p:"core",t:"Baseline AUC and accuracy recorded"},
+    {id:"c3",p:"core",t:"Logistic Regression and XGBoost trained"},
+    {id:"c4",p:"core",t:"Comparison table and chart saved"},
+    {id:"c5",p:"core",t:"Core README section written"},
+    {id:"c6",p:"ext",t:"LightGBM and grid search rows added (optional)"},
+    {id:"c7",p:"up",t:"Calibration chart"},
+    {id:"c8",p:"up",t:"Approval vs default table"},
+    {id:"c9",p:"up",t:"Group-error table with group sizes"},
+    {id:"c10",p:"up",t:"Explanation notes and failure analysis"},
+    {id:"c11",p:"write",t:"README results all come from reports/"},
+    {id:"c12",p:"write",t:"Clean-clone rerun works"}
+  ];
+
+  var CUTS=[
+    "Extension E: LightGBM and grid search",
+    "Group-error check (Upgrade C)",
+    "XGBoost feature importance (keep the coefficients)",
+    "Approval table (Upgrade B)",
+    "Calibration (Upgrade A)"
+  ];
+
+  var state={phase:"core",day:null,role:"all"};
+  var $=function(id){return document.getElementById(id)};
+  function byId(id){for(var i=0;i<PHASES.length;i++){if(PHASES[i].id===id)return PHASES[i]}}
+  function phasesOfDay(n){return PHASES.filter(function(p){return n>=p.days[0]&&n<=p.days[1]})}
+  function fmt(n){return new Date(2026,11,8+n).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}
+  function range(p){return p.days[0]===p.days[1]?("Day "+p.days[0]):("Days "+p.days[0]+" to "+p.days[1])}
+  function store(op,k,v){try{return op==="get"?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}}
+
+  var ticks={};
+  try{ticks=JSON.parse(store("get","pastdue-ticks")||"{}")||{}}catch(e){ticks={}}
+
+  function renderStrip(){
+    var cur=byId(state.phase), h="";
+    for(var n=0;n<=15;n++){
+      var ps=phasesOfDay(n), inCur=n>=cur.days[0]&&n<=cur.days[1];
+      var bars=ps.map(function(p){return '<s style="background:var('+p.color+')"></s>'}).join("");
+      var d=fmt(n).split(" ");
+      h+='<button type="button" class="day'+(inCur?" in":"")+(state.day===n?" sel":"")+(n===6?" is-gate":"")+'" data-n="'+n+'" style="--pc:var('+cur.color+')" aria-label="Day '+n+', '+fmt(n)+'">'
+        +(n===6?'<span class="gate-tag">GATE</span>':'')
+        +'<span class="n">'+n+'</span><span class="w">'+d[0].replace(",","")+" "+d[1]+'</span><span class="bars">'+bars+'</span></button>';
+    }
+    $("strip").innerHTML=h;
+  }
+  function renderTabs(){
+    $("tabs").innerHTML=PHASES.map(function(p){
+      var mine=CHECKS.filter(function(c){return c.p===p.id}), done=mine.filter(function(c){return ticks[c.id]}).length;
+      var cnt=mine.length?'<small>'+done+'/'+mine.length+'</small>':'';
+      return '<button type="button" class="tab" data-p="'+p.id+'" aria-pressed="'+(state.phase===p.id)+'" style="--pc:var('+p.color+')"><i></i>'+p.name+cnt+'</button>';
+    }).join("");
+  }
+  function renderPanel(){
+    var p=byId(state.phase), pc='style="--pc:var('+p.color+')"';
+    var work=p.work.map(function(w){
+      return '<li class="'+(state.day===w.d?"hl":"")+'"><span class="d">Day '+w.d+'</span><span>'+w.t+'</span></li>';
+    }).join("");
+    var who=p.who.filter(function(w){return state.role==="all"||w.o===state.role||w.o==="both"}).map(function(w){
+      return '<li><span class="who '+w.o+'">'+(w.o==="lead"?"LEAD":w.o==="partner"?"PARTNER":"BOTH")+'</span><span>'+w.t+'</span></li>';
+    }).join("")||'<li class="muted">No tasks for this view.</li>';
+    var outs=p.out.length?'<ul class="clean">'+p.out.map(function(o){return '<li><span class="out">'+o+'</span></li>'}).join("")+'</ul>':'<p class="muted">No files.</p>';
+    var dayNote="";
+    if(state.day!==null){
+      var inP=state.day>=p.days[0]&&state.day<=p.days[1];
+      dayNote='<p class="muted" style="font-size:13px">'+(inP?'Day '+state.day+' ('+fmt(state.day)+') is highlighted below.':'Day '+state.day+' is not in this phase.')+'</p>';
+    }
+    $("panel").setAttribute("style","--pc:var("+p.color+")");
+    $("panel").innerHTML=
+      '<div class="main">'
+      +'<div class="ph-title"><h2>'+p.name+'</h2><span class="chip">'+range(p)+' · '+fmt(p.days[0]).replace(",","")+(p.days[0]!==p.days[1]?' to '+fmt(p.days[1]).replace(",",""):'')+'</span></div>'
+      +'<p>'+p.goal+'</p>'
+      +'<div class="plain"><b>In plain words</b>'+p.plain+'</div>'
+      +dayNote
+      +'<div><div class="label">Day by day</div><ul class="clean">'+work+'</ul></div>'
+      +'</div>'
+      +'<div class="side">'
+      +'<div><div class="label">Who does what</div>'
+      +'<div class="seg" role="group" aria-label="Filter by person" style="margin-bottom:10px">'
+      +['all','lead','partner'].map(function(r){return '<button type="button" data-r="'+r+'" aria-pressed="'+(state.role===r)+'">'+(r==="all"?"Everyone":r==="lead"?"Lead":"Partner")+'</button>'}).join("")
+      +'</div><ul class="clean">'+who+'</ul></div>'
+      +'<div><div class="label">Files this phase produces</div>'+outs+'</div>'
+      +'<div><div class="label">Done when</div><p>'+p.done+'</p></div>'
+      +'</div>';
+  }
+  function renderGate(){
+    var yes=$("gateQ").querySelector('[data-v="yes"]').getAttribute("aria-pressed")==="true";
+    $("verdict").innerHTML=yes
+      ?'<b>Continue as planned.</b> Day 7 is Extension E (LightGBM and grid search), then upgrades A to D on days 8 to 11, write-up on 11 and 12.'
+      :'<b>Cut from the end of the cut order, then tell your seniors.</b> Change the abstract so it says only what you will deliver. Do not start the upgrades with an unfinished core.';
+  }
+  function renderCuts(){
+    var n=parseInt($("behind").value,10); $("behindN").textContent=n;
+    var h=CUTS.map(function(c,i){
+      var cut=i<n;
+      return '<li class="'+(cut?"cut":"")+'"><span>'+c+'</span><span class="tag">'+(cut?"CUT":"KEEP")+'</span></li>';
+    }).join("");
+    h+='<li class="core"><span><b>Core: baseline, Logistic Regression, XGBoost</b></span><span class="tag">NEVER CUT</span></li>';
+    $("cuts").innerHTML=h;
+  }
+  function renderChecks(){
+    $("check").innerHTML=CHECKS.map(function(c){
+      var p=byId(c.p);
+      return '<label class="'+(ticks[c.id]?"done":"")+'" style="--pc:var('+p.color+')"><input type="checkbox" id="chk-'+c.id+'" data-c="'+c.id+'"'+(ticks[c.id]?" checked":"")+'><i class="dot"></i><span class="t">'+c.t+'</span></label>';
+    }).join("");
+    var d=CHECKS.filter(function(c){return ticks[c.id]}).length;
+    $("ckCount").textContent=d+" of "+CHECKS.length;
+    $("ckBar").style.width=(d/CHECKS.length*100)+"%";
+  }
+  function renderAll(){renderStrip();renderTabs();renderPanel()}
+
+  $("strip").addEventListener("click",function(e){
+    var b=e.target.closest("[data-n]"); if(!b)return;
+    var n=parseInt(b.getAttribute("data-n"),10), ps=phasesOfDay(n);
+    state.day=n;
+    if(!ps.some(function(p){return p.id===state.phase}))state.phase=ps[0].id;
+    renderAll();
+  });
+  $("tabs").addEventListener("click",function(e){
+    var b=e.target.closest("[data-p]"); if(!b)return;
+    state.phase=b.getAttribute("data-p"); state.day=null; renderAll();
+  });
+  $("panel").addEventListener("click",function(e){
+    var b=e.target.closest("[data-r]"); if(!b)return;
+    state.role=b.getAttribute("data-r"); renderPanel();
+  });
+  $("gateQ").addEventListener("click",function(e){
+    var b=e.target.closest("[data-v]"); if(!b)return;
+    [].forEach.call($("gateQ").querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    renderGate();
+  });
+  $("behind").addEventListener("input",renderCuts);
+  $("check").addEventListener("change",function(e){
+    var c=e.target.getAttribute("data-c"); if(!c)return;
+    ticks[c]=e.target.checked; store("set","pastdue-ticks",JSON.stringify(ticks));
+    renderChecks(); renderTabs();
+  });
+
+  renderAll(); renderGate(); renderCuts(); renderChecks();
+})();
+</script>
+
+</body></html>

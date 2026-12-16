@@ -1,0 +1,15 @@
+# Raw data is downloaded by scripts/download_data.py, never committed
+data/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

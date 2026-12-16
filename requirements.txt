@@ -1,0 +1,15 @@
+# Lower bounds only. After the first successful install, run
+#   .\.venv\Scripts\python.exe -m pip freeze | Out-File -Encoding ascii requirements.lock.txt
+# (PowerShell; a plain > redirect writes UTF-16 that pip cannot read)
+# and commit it so a clean clone reproduces the exact environment.
+# Windows: prebuilt wheels exist for all of these on Python 3.10 to 3.12.
+# If importing xgboost or lightgbm fails with a DLL error, install the
+# Microsoft Visual C++ Redistributable (x64).
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+xgboost>=2.0
+matplotlib>=3.7
+ucimlrepo>=0.0.7
+jupyter>=1.0
+lightgbm>=4.0   # optional, Extension E only
