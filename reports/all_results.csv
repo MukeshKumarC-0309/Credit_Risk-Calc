@@ -1,0 +1,7 @@
+model,part,settings,cv_auc,val_auc,test_auc,accuracy_at_0_5,nobody_defaults_accuracy,n_test_customers,test_default_rate
+Baseline (nobody defaults),core,constant score 0 for everyone,,0.500000,0.500000,0.778833,0.778833,6000,0.221167
+Logistic Regression,core,"one-hot EDUCATION/MARRIAGE, scaled numbers, L2 C=1",,0.722407,0.709397,0.811167,0.778833,6000,0.221167
+XGBoost,core,"depth 4, lr 0.05, early stopping on validation -> 164 trees",,0.780207,0.781345,0.817667,0.778833,6000,0.221167
+LightGBM,extension,"31 leaves, lr 0.05, early stopping on validation -> 120 trees",,0.780136,0.778230,0.817500,0.778833,6000,0.221167
+XGBoost (grid-tuned),extension,"learning_rate=0.03, max_depth=5, n_estimators=200",0.7845007624613738,0.779661,0.780804,0.818500,0.778833,6000,0.221167
+LightGBM (grid-tuned),extension,"learning_rate=0.03, n_estimators=200, num_leaves=15",0.7847381649370693,0.779628,0.781637,0.820333,0.778833,6000,0.221167

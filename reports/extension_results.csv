@@ -1,0 +1,4 @@
+model,part,settings,cv_auc,val_auc,test_auc,accuracy_at_0_5,nobody_defaults_accuracy,n_test_customers,test_default_rate
+LightGBM,extension,"31 leaves, lr 0.05, early stopping on validation -> 120 trees",,0.780136,0.778230,0.817500,0.778833,6000,0.221167
+XGBoost (grid-tuned),extension,"learning_rate=0.03, max_depth=5, n_estimators=200",0.784501,0.779661,0.780804,0.818500,0.778833,6000,0.221167
+LightGBM (grid-tuned),extension,"learning_rate=0.03, n_estimators=200, num_leaves=15",0.784738,0.779628,0.781637,0.820333,0.778833,6000,0.221167

@@ -1,0 +1,23 @@
+rank,feature,description,gain,share_of_total_gain
+1,PAY_SEP,repayment status in September (higher = more months late),136.061615,0.315487
+2,PAY_AUG,repayment status in August (higher = more months late),114.371712,0.265195
+3,PAY_JUL,repayment status in July (higher = more months late),23.119089,0.053606
+4,PAY_MAY,repayment status in May (higher = more months late),18.813698,0.043623
+5,PAY_JUN,repayment status in June (higher = more months late),17.205410,0.039894
+6,PAY_APR,repayment status in April (higher = more months late),15.039990,0.034873
+7,LIMIT_BAL,credit limit,9.964943,0.023106
+8,PAY_AMT_AUG,amount paid in August,9.231231,0.021405
+9,BILL_AMT_SEP,bill amount in September,8.854624,0.020531
+10,PAY_AMT_SEP,amount paid in September,8.684410,0.020137
+11,PAY_AMT_JUL,amount paid in July,7.572417,0.017558
+12,PAY_AMT_JUN,amount paid in June,6.331206,0.014680
+13,PAY_AMT_APR,amount paid in April,6.080877,0.014100
+14,BILL_AMT_MAY,bill amount in May,5.985099,0.013878
+15,EDUCATION,education level code,5.979450,0.013865
+16,BILL_AMT_AUG,bill amount in August,5.907357,0.013697
+17,BILL_AMT_JUL,bill amount in July,5.826001,0.013509
+18,AGE,age,5.741712,0.013313
+19,BILL_AMT_APR,bill amount in April,5.450672,0.012639
+20,BILL_AMT_JUN,bill amount in June,5.397600,0.012515
+21,PAY_AMT_MAY,amount paid in May,5.198496,0.012054
+22,MARRIAGE,marital status code,4.456782,0.010334

@@ -1,0 +1,13 @@
+params,mean_test_score,std_test_score,rank_test_score
+"{'learning_rate': 0.03, 'max_depth': 5, 'n_estimators': 200}",0.784501,0.008068,1
+"{'learning_rate': 0.03, 'max_depth': 4, 'n_estimators': 200}",0.784169,0.007788,2
+"{'learning_rate': 0.03, 'max_depth': 3, 'n_estimators': 500}",0.783291,0.007903,3
+"{'learning_rate': 0.03, 'max_depth': 3, 'n_estimators': 200}",0.782738,0.007147,4
+"{'learning_rate': 0.03, 'max_depth': 4, 'n_estimators': 500}",0.782093,0.008898,5
+"{'learning_rate': 0.1, 'max_depth': 3, 'n_estimators': 200}",0.781209,0.008623,6
+"{'learning_rate': 0.03, 'max_depth': 5, 'n_estimators': 500}",0.779679,0.008239,7
+"{'learning_rate': 0.1, 'max_depth': 4, 'n_estimators': 200}",0.778024,0.006874,8
+"{'learning_rate': 0.1, 'max_depth': 3, 'n_estimators': 500}",0.775456,0.007667,9
+"{'learning_rate': 0.1, 'max_depth': 5, 'n_estimators': 200}",0.772548,0.008524,10
+"{'learning_rate': 0.1, 'max_depth': 4, 'n_estimators': 500}",0.767132,0.005885,11
+"{'learning_rate': 0.1, 'max_depth': 5, 'n_estimators': 500}",0.760000,0.006987,12

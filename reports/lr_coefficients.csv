@@ -1,0 +1,26 @@
+rank,feature,coefficient,odds_multiplier,plain_language
+1,EDUCATION_4,-1.153602,0.315498,education = others (vs graduate school): being in this group goes with lower predicted risk (odds of default x0.32).
+2,PAY_SEP,0.687457,1.988652,repayment status in September (higher = more months late): one standard deviation more goes with higher predicted risk (odds of default x1.99).
+3,BILL_AMT_SEP,-0.361392,0.696706,bill amount in September: one standard deviation more goes with lower predicted risk (odds of default x0.70).
+4,PAY_AMT_SEP,-0.197357,0.820898,amount paid in September: one standard deviation more goes with lower predicted risk (odds of default x0.82).
+5,PAY_AMT_AUG,-0.184208,0.831763,amount paid in August: one standard deviation more goes with lower predicted risk (odds of default x0.83).
+6,EDUCATION_3,-0.166675,0.846475,education = high school (vs graduate school): being in this group goes with lower predicted risk (odds of default x0.85).
+7,MARRIAGE_2,-0.157359,0.854397,marital status = single (vs married): being in this group goes with lower predicted risk (odds of default x0.85).
+8,LIMIT_BAL,-0.128664,0.879269,credit limit: one standard deviation more goes with lower predicted risk (odds of default x0.88).
+9,PAY_JUL,0.115783,1.122752,repayment status in July (higher = more months late): one standard deviation more goes with higher predicted risk (odds of default x1.12).
+10,BILL_AMT_JUL,0.108113,1.114174,bill amount in July: one standard deviation more goes with higher predicted risk (odds of default x1.11).
+11,PAY_AUG,0.093075,1.097544,repayment status in August (higher = more months late): one standard deviation more goes with higher predicted risk (odds of default x1.10).
+12,EDUCATION_2,-0.079165,0.923888,education = university (vs graduate school): being in this group goes with lower predicted risk (odds of default x0.92).
+13,BILL_AMT_JUN,0.066863,1.069148,bill amount in June: one standard deviation more goes with higher predicted risk (odds of default x1.07).
+14,PAY_AMT_JUN,-0.066562,0.935605,amount paid in June: one standard deviation more goes with lower predicted risk (odds of default x0.94).
+15,BILL_AMT_AUG,0.057504,1.059190,bill amount in August: one standard deviation more goes with higher predicted risk (odds of default x1.06).
+16,AGE,0.055874,1.057464,age: one standard deviation more goes with higher predicted risk (odds of default x1.06).
+17,BILL_AMT_MAY,0.040359,1.041184,bill amount in May: one standard deviation more goes with higher predicted risk (odds of default x1.04).
+18,PAY_AMT_MAY,-0.038747,0.961995,amount paid in May: one standard deviation more goes with lower predicted risk (odds of default x0.96).
+19,MARRIAGE_3,-0.031729,0.968769,marital status = others (vs married): being in this group goes with lower predicted risk (odds of default x0.97).
+20,PAY_JUN,0.025029,1.025345,repayment status in June (higher = more months late): one standard deviation more goes with higher predicted risk (odds of default x1.03).
+21,PAY_AMT_APR,-0.020095,0.980106,amount paid in April: one standard deviation more goes with lower predicted risk (odds of default x0.98).
+22,PAY_MAY,0.018466,1.018638,repayment status in May (higher = more months late): one standard deviation more goes with higher predicted risk (odds of default x1.02).
+23,PAY_AMT_JUL,-0.010266,0.989787,amount paid in July: one standard deviation more goes with lower predicted risk (odds of default x0.99).
+24,PAY_APR,-0.007550,0.992479,repayment status in April (higher = more months late): one standard deviation more goes with lower predicted risk (odds of default x0.99).
+25,BILL_AMT_APR,-0.002504,0.997499,bill amount in April: one standard deviation more goes with lower predicted risk (odds of default x1.00).
